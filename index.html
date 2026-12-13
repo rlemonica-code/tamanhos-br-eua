@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversor de tamanhos BR ⇄ EUA</title>
+<meta name="claude:search" content="Conversor de tamanhos de roupas e tênis entre Brasil e Estados Unidos, masculino e feminino. A pessoa escolhe a categoria, o gênero e o sentido e toca no tamanho; o equivalente aparece em números grandes, com tabela completa e localizador pelo comprimento do pé. Visual minimalista em branco e preto, com tema claro e escuro.">
+<script>try{var t=localStorage.getItem("tam-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tamanhos">
+<meta name="description" content="Conversor de tamanhos de roupas e tênis entre Brasil e EUA, masculino e feminino.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* tokens */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#000);--sf:light-dark(#f4f4f5,#161618);--sf2:light-dark(#e9e9ec,#232326);
+--line:light-dark(#e4e4e7,#2a2a2e);--tx:light-dark(#000,#fff);--mu:light-dark(#6b6b70,#9b9ba1);
+--ac:light-dark(#2563eb,#7aa2ff);--inv:light-dark(#fff,#000);
+--r1:8px;--r2:14px;--r3:22px;--s1:8px;--s2:16px;--s3:24px;--s4:40px;
+--font:Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 var(--font);font-feature-settings:"tnum";-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{max-width:720px;margin:auto;padding:var(--s3) 20px var(--s4)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s3)}
+h1{font-size:clamp(28px,5vw,36px);line-height:1.1;font-weight:700;letter-spacing:-.025em;margin:0}
+.theme{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;color:var(--mu)}
+.theme:hover{color:var(--tx)}
+#load{color:var(--mu)}
+</style>
+</head>
+<body>
+<div id="app"><div class="top"><h1>Tamanhos BR ⇄ EUA</h1></div><p id="load">Carregando…</p></div>
+<style>
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:var(--s3)}
+.tabs button{flex:none;border:0;background:none;padding:12px 12px 14px;font-weight:500;color:var(--mu);box-shadow:inset 0 -2px 0 transparent}
+.tabs button:hover{color:var(--tx)}
+.tabs button[aria-selected=true]{color:var(--tx);box-shadow:inset 0 -2px 0 var(--tx)}
+.ctl{display:flex;gap:var(--s1);flex-wrap:wrap;align-items:center;margin-bottom:var(--s2)}
+.seg{display:inline-flex;background:var(--sf);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 16px;min-height:38px;font-size:15px;font-weight:500;color:var(--mu)}
+.seg button[aria-pressed=true]{background:var(--tx);color:var(--inv)}
+.fixed{font-size:15px;color:var(--mu);padding:0 8px}
+.res{position:sticky;top:0;z-index:2;background:var(--bg);padding:var(--s3) 0;margin-bottom:var(--s2);border-bottom:1px solid var(--line)}
+.pair{display:flex;align-items:flex-end;gap:var(--s3)}
+.pair small{display:block;font-size:14px;font-weight:500;color:var(--mu)}
+.pair strong{display:block;font-size:clamp(56px,14vw,96px);line-height:.95;font-weight:700;letter-spacing:-.04em}
+.pair .to strong{color:var(--ac)}
+.arr{font-size:clamp(24px,5vw,36px);color:var(--mu);padding-bottom:.4em}
+.res dl{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin:var(--s2) 0 0}
+.res dt{font-size:13px;color:var(--mu)}.res dd{margin:0;font-weight:600}
+.empty{margin:0;font-size:clamp(20px,4vw,24px);color:var(--mu);min-height:1.6em}
+h2{font-size:15px;font-weight:600;margin:var(--s2) 0 12px}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:var(--s1)}
+.sizes button{border:1px solid var(--line);background:var(--bg);border-radius:var(--r2);min-height:52px;font-size:18px;font-weight:600;transition:background .12s,border-color .12s}
+.sizes button:hover{border-color:var(--mu)}
+.sizes button[aria-pressed=true]{background:var(--tx);border-color:var(--tx);color:var(--inv)}
+.hint{font-size:14px;color:var(--mu);margin:12px 0 0;max-width:60ch}
+.foot{margin-top:var(--s3);padding:var(--s2);background:var(--sf);border-radius:var(--r2)}
+.foot label{display:block;font-size:15px;font-weight:500;margin-bottom:10px}
+.in{display:flex;align-items:center;gap:var(--s1);color:var(--mu)}
+.foot input{width:120px;min-height:46px;font-size:18px;padding:8px 14px;border:1px solid var(--line);border-radius:var(--r1);background:var(--bg);color:var(--tx)}
+.chart{margin-top:var(--s4);border-top:1px solid var(--line)}
+.chart summary{cursor:pointer;padding:var(--s2) 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;min-height:44px}
+.chart summary::-webkit-details-marker{display:none}
+.chart summary:after{content:"+";color:var(--mu);font-weight:400;font-size:20px;line-height:1}
+.chart[open] summary:after{content:"–"}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;font-weight:500;color:var(--mu)}
+td:first-child,td:nth-child(2){font-weight:600}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--sf)}
+tr.on td{background:var(--tx);color:var(--inv)}
+footer{max-width:720px;margin:auto;padding:0 20px var(--s4);font-size:13px;color:var(--mu)}
+footer p{margin:0 0 8px}
+footer a{color:inherit}
+</style>
+<footer>
+<p>Tênis e P/M/G: <a href="https://static.nike.com.br/web/prd/tabela-de-medidas.html">tabela oficial da Nike Brasil</a>. Feminino numérico e calça masculina: equivalência padrão de mercado (BR 34 = US 0; calça BR = cintura US + 10). Colarinho: conversão exata de polegadas para cm.</p>
+<p>Cada marca tem sua forma. Na dúvida, confira a tabela da marca; no tênis, o comprimento do pé é a referência mais segura.</p>
+</footer>
+<script src="react.min.js"></script>
+<script src="react-dom.min.js"></script>
+<script id="data">
+// ===== DADOS (verificados) =====
+// Tênis — tabela oficial Nike Brasil: [BR, US, comprimento do pé em cm]
+var SHOE_M=[[34,3.5,21.6],[34.5,4,22.0],[35,4.5,22.4],[35.5,5,22.9],[36,5.5,23.3],[37,6,23.7],[37.5,6.5,24.1],[38,7,24.5],[39,7.5,25.0],[39.5,8,25.4],[40,8.5,25.8],[40.5,9,26.2],[41,9.5,26.7],[42,10,27.1],[42.5,10.5,27.5],[43,11,27.9],[43.5,11.5,28.3],[44,12,28.8],[45,12.5,29.2],[46,13,29.6]];
+var SHOE_F=[[33.5,5,22.0],[34,5.5,22.4],[35,6,22.9],[35.5,6.5,23.3],[36,7,23.7],[37,7.5,24.1],[37.5,8,24.5],[38,8.5,25.0],[39,9,25.4],[39.5,9.5,25.8],[40,10,26.2],[41,10.5,26.7],[41.5,11,27.1],[42,11.5,27.5],[43,12,27.9]];
+// Roupas P/M/G — Nike Brasil (medidas do corpo em cm): [BR, US, peito/busto, cintura, quadril]
+var LET_M=[["PP","XS","80–88","65–73","80–88"],["P","S","88–96","73–81","88–96"],["M","M","96–104","81–89","96–104"],["G","L","104–112","89–97","104–112"],["GG","XL","112–124","97–109","112–120"],["GGG","2XL","124–136","109–121","120–128"],["GGGG","3XL","136–148","121–133","128–136"]];
+var LET_F=[["PP","XS","76–83","60–67","84–91"],["P","S","83–90","67–74","91–98"],["M","M","90–97","74–81","98–105"],["G","L","97–104","81–88","105–112"],["GG","XL","104–114","88–98","112–120"],["GGG","XXL","114–124","98–108","120–128"],["GGGG","3XL","124–134","—","128–138"]];
+// Feminino numérico (vestido, saia, calça, blusa): BR 34 = US 0, de 2 em 2
+var NUM_F=[];for(var i=0;i<=10;i++)NUM_F.push([34+2*i,2*i]);
+// Calça masculina: BR = cintura US (polegadas) + 10; cintura em cm = pol × 2,54
+var PANT_M=[];for(var w=26;w<=42;w+=2)PANT_M.push([w+10,w,Math.round(w*2.54)]);
+// Camisa social (colarinho): US em polegadas, BR em cm
+var COLLAR=[["36",14],["37",14.5],["38",15],["39",15.5],["40/41",16],["42",16.5],["43",17],["44/45",17.5],["46",18]];
+</script>
+<script>"use strict";{const{useState,useMemo,useEffect}=React;const f=n=>typeof n==="number"?String(n).replace(".",","):n;const CATS={shoe:{name:"Tênis",gender:true,rows:g=>(g==="F"?SHOE_F:SHOE_M).map(r=>({br:r[0],us:r[1],det:[["Comprimento do pé",r[2].toFixed(1).replace(".",",")+" cm"]]})),cols:["BR","EUA","Pé (cm)"],cell:r=>[f(r.br),f(r.us),r.det[0][1].replace(" cm","")]},let:{name:"Roupas P/M/G",gender:true,rows:g=>(g==="F"?LET_F:LET_M).map(r=>({br:r[0],us:r[1],det:[[g==="F"?"Busto":"Peito",r[2]+" cm"],["Cintura",r[3]==="—"?"—":r[3]+" cm"],["Quadril",r[4]+" cm"]]})),cols:["BR","EUA","Peito/busto","Cintura","Quadril"],cell:r=>[r.br,r.us,...r.det.map(d=>d[1].replace(" cm",""))],tip:"Camisetas, camisas, jaquetas, moletons, calças e shorts com letra. Medidas do corpo em cm."},numf:{name:"Feminino numérico",gender:false,fixed:"F",rows:()=>NUM_F.map(r=>({br:r[0],us:r[1],det:[]})),cols:["BR","EUA"],cell:r=>[r.br,r.us],tip:"Vestidos, saias, blusas e calças femininas com numeração."},pant:{name:"Calça masculina",gender:false,fixed:"M",rows:()=>PANT_M.map(r=>({br:r[0],us:r[1],det:[["Cintura","≈ "+r[2]+" cm ("+r[1]+" pol)"]]})),cols:["BR","EUA (pol)","Cintura (cm)"],cell:r=>[r.br,r.us,r.det[0][1].split(" (")[0].replace("≈ ","")],tip:"Jeans e calças sociais. Nos EUA o número é a cintura em polegadas: 32×30 é cintura 32, comprimento 30."},col:{name:"Camisa social",gender:false,fixed:"M",rows:()=>COLLAR.map(r=>({br:r[0],us:r[1],det:[["Colarinho",(r[1]*2.54).toFixed(1).replace(".",",")+" cm"]]})),cols:["BR (cm)","EUA (pol)","Colarinho exato"],cell:r=>[r.br,f(r.us),r.det[0][1]],tip:"Número do colarinho: no Brasil em cm, nos EUA em polegadas."}};const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};function Seg(_ref){let{label,value,options,onChange}=_ref;return React.createElement("div",{className:"seg",role:"group","aria-label":label},options.map(_ref2=>{let[v,t]=_ref2;return React.createElement("button",{key:v,"aria-pressed":value===v,onClick:()=>onChange(v)},t);}));}function App(){const[theme,setTheme]=useState(()=>store.get("tam-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));const[cat,setCat]=useState("shoe");const[g,setG]=useState("M");const[dir,setDir]=useState("br");const[sel,setSel]=useState(null);const[foot,setFoot]=useState("");useEffect(()=>{document.documentElement.dataset.theme=theme;store.set("tam-theme",theme);},[theme]);const C=CATS[cat];const gender=C.gender?g:C.fixed;const rows=useMemo(()=>C.rows(gender),[cat,gender]);const r=sel==null?null:rows[sel];const reset=fn=>{fn();setSel(null);setFoot("");};const from=dir==="br"?"BR":"EUA",to=dir==="br"?"EUA":"BR";const list=gender==="F"?SHOE_F:SHOE_M;let footMsg=null;if(cat==="shoe"&&foot!==""){const v=parseFloat(foot.replace(",","."));if(!isFinite(v)||v<=0)footMsg="Digite só o número, por exemplo 26,5.";else if(v>list[list.length-1][2])footMsg="Acima da tabela adulta ("+f(list[list.length-1][2])+" cm). Procure numeração especial.";else if(v<list[0][2]-0.5)footMsg="Abaixo da tabela adulta. Use a numeração infantil.";else footMsg="Entre dois números, fique com o maior. Meça os dois pés e use a medida maior.";}const onFoot=v=>{setFoot(v);const n=parseFloat(v.replace(",","."));if(isFinite(n)&&n>=list[0][2]-0.5&&n<=list[list.length-1][2])setSel(list.findIndex(x=>x[2]>=n));};return React.createElement(React.Fragment,null,React.createElement("header",{className:"top"},React.createElement("h1",null,"Tamanhos BR \u21C4 EUA"),React.createElement("button",{className:"theme",onClick:()=>setTheme(theme==="dark"?"light":"dark"),"aria-label":theme==="dark"?"Usar tema claro":"Usar tema escuro"},theme==="dark"?React.createElement("svg",{viewBox:"0 0 24 24",width:"20",height:"20",fill:"none",stroke:"currentColor",strokeWidth:"2"},React.createElement("circle",{cx:"12",cy:"12",r:"4.5"}),React.createElement("path",{d:"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"})):React.createElement("svg",{viewBox:"0 0 24 24",width:"20",height:"20",fill:"none",stroke:"currentColor",strokeWidth:"2"},React.createElement("path",{d:"M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"})))),React.createElement("nav",{className:"tabs",role:"tablist","aria-label":"Tipo de pe\xE7a"},Object.entries(CATS).map(_ref3=>{let[k,c]=_ref3;return React.createElement("button",{key:k,role:"tab","aria-selected":cat===k,onClick:()=>reset(()=>setCat(k))},c.name);})),React.createElement("div",{className:"ctl"},C.gender?React.createElement(Seg,{label:"G\xEAnero",value:g,onChange:v=>reset(()=>setG(v)),options:[["M","Masculino"],["F","Feminino"]]}):React.createElement("span",{className:"fixed"},gender==="F"?"Feminino":"Masculino"),React.createElement(Seg,{label:"Sentido",value:dir,onChange:setDir,options:[["br","BR → EUA"],["us","EUA → BR"]]})),React.createElement("section",{className:"res","aria-live":"polite"},r?React.createElement(React.Fragment,null,React.createElement("div",{className:"pair"},React.createElement("div",null,React.createElement("small",null,from),React.createElement("strong",null,f(dir==="br"?r.br:r.us))),React.createElement("span",{className:"arr","aria-hidden":"true"},"\u2192"),React.createElement("div",{className:"to"},React.createElement("small",null,to),React.createElement("strong",null,f(dir==="br"?r.us:r.br)))),r.det.length>0&&React.createElement("dl",null,r.det.map(_ref4=>{let[a,b]=_ref4;return React.createElement("div",{key:a},React.createElement("dt",null,a),React.createElement("dd",null,b));}))):React.createElement("p",{className:"empty"},"Escolha seu tamanho ",from," abaixo.")),React.createElement("section",null,React.createElement("h2",null,"Seu tamanho ",from),React.createElement("div",{className:"sizes"},rows.map((x,i)=>React.createElement("button",{key:i,"aria-pressed":sel===i,onClick:()=>{setSel(i);setFoot("");}},f(dir==="br"?x.br:x.us)))),C.tip&&React.createElement("p",{className:"hint"},C.tip),cat==="shoe"&&React.createElement("div",{className:"foot"},React.createElement("label",{htmlFor:"foot"},"N\xE3o sabe o n\xFAmero? Me\xE7a o p\xE9 do calcanhar \xE0 ponta do ded\xE3o."),React.createElement("div",{className:"in"},React.createElement("input",{id:"foot",inputMode:"decimal",placeholder:"26,5",value:foot,onChange:e=>onFoot(e.target.value)}),React.createElement("span",null,"cm")),footMsg&&React.createElement("p",{className:"hint"},footMsg))),React.createElement("details",{className:"chart"},React.createElement("summary",null,"Tabela completa"),React.createElement("div",{className:"scroll"},React.createElement("table",null,React.createElement("thead",null,React.createElement("tr",null,C.cols.map(c=>React.createElement("th",{key:c},c)))),React.createElement("tbody",null,rows.map((x,i)=>React.createElement("tr",{key:i,className:sel===i?"on":"",onClick:()=>setSel(i)},C.cell(x).map((c,j)=>React.createElement("td",{key:j},c)))))))));}ReactDOM.createRoot(document.getElementById("app")).render(React.createElement(App,null));}</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>

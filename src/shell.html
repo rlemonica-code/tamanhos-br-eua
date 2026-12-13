@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversor de tamanhos BR ⇄ EUA</title>
+<meta name="claude:search" content="Conversor de tamanhos de roupas e tênis entre Brasil e Estados Unidos, masculino e feminino. A pessoa escolhe a categoria, o gênero e o sentido e toca no tamanho; o equivalente aparece em números grandes, com tabela completa e localizador pelo comprimento do pé. Visual minimalista em branco e preto, com tema claro e escuro.">
+<script>try{var t=localStorage.getItem("tam-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* tokens */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#000);--sf:light-dark(#f4f4f5,#161618);--sf2:light-dark(#e9e9ec,#232326);
+--line:light-dark(#e4e4e7,#2a2a2e);--tx:light-dark(#000,#fff);--mu:light-dark(#6b6b70,#9b9ba1);
+--ac:light-dark(#2563eb,#7aa2ff);--inv:light-dark(#fff,#000);
+--r1:8px;--r2:14px;--r3:22px;--s1:8px;--s2:16px;--s3:24px;--s4:40px;
+--font:Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 var(--font);font-feature-settings:"tnum";-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{max-width:720px;margin:auto;padding:var(--s3) 20px var(--s4)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s3)}
+h1{font-size:clamp(28px,5vw,36px);line-height:1.1;font-weight:700;letter-spacing:-.025em;margin:0}
+.theme{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;color:var(--mu)}
+.theme:hover{color:var(--tx)}
+#load{color:var(--mu)}
+</style>
+</head>
+<body>
+<div id="app"><div class="top"><h1>Tamanhos BR ⇄ EUA</h1></div><p id="load">Carregando…</p></div>
+<style>
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:var(--s3)}
+.tabs button{flex:none;border:0;background:none;padding:12px 12px 14px;font-weight:500;color:var(--mu);box-shadow:inset 0 -2px 0 transparent}
+.tabs button:hover{color:var(--tx)}
+.tabs button[aria-selected=true]{color:var(--tx);box-shadow:inset 0 -2px 0 var(--tx)}
+.ctl{display:flex;gap:var(--s1);flex-wrap:wrap;align-items:center;margin-bottom:var(--s2)}
+.seg{display:inline-flex;background:var(--sf);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 16px;min-height:38px;font-size:15px;font-weight:500;color:var(--mu)}
+.seg button[aria-pressed=true]{background:var(--tx);color:var(--inv)}
+.fixed{font-size:15px;color:var(--mu);padding:0 8px}
+.res{position:sticky;top:0;z-index:2;background:var(--bg);padding:var(--s3) 0;margin-bottom:var(--s2);border-bottom:1px solid var(--line)}
+.pair{display:flex;align-items:flex-end;gap:var(--s3)}
+.pair small{display:block;font-size:14px;font-weight:500;color:var(--mu)}
+.pair strong{display:block;font-size:clamp(56px,14vw,96px);line-height:.95;font-weight:700;letter-spacing:-.04em}
+.pair .to strong{color:var(--ac)}
+.arr{font-size:clamp(24px,5vw,36px);color:var(--mu);padding-bottom:.4em}
+.res dl{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin:var(--s2) 0 0}
+.res dt{font-size:13px;color:var(--mu)}.res dd{margin:0;font-weight:600}
+.empty{margin:0;font-size:clamp(20px,4vw,24px);color:var(--mu);min-height:1.6em}
+h2{font-size:15px;font-weight:600;margin:var(--s2) 0 12px}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:var(--s1)}
+.sizes button{border:1px solid var(--line);background:var(--bg);border-radius:var(--r2);min-height:52px;font-size:18px;font-weight:600;transition:background .12s,border-color .12s}
+.sizes button:hover{border-color:var(--mu)}
+.sizes button[aria-pressed=true]{background:var(--tx);border-color:var(--tx);color:var(--inv)}
+.hint{font-size:14px;color:var(--mu);margin:12px 0 0;max-width:60ch}
+.foot{margin-top:var(--s3);padding:var(--s2);background:var(--sf);border-radius:var(--r2)}
+.foot label{display:block;font-size:15px;font-weight:500;margin-bottom:10px}
+.in{display:flex;align-items:center;gap:var(--s1);color:var(--mu)}
+.foot input{width:120px;min-height:46px;font-size:18px;padding:8px 14px;border:1px solid var(--line);border-radius:var(--r1);background:var(--bg);color:var(--tx)}
+.chart{margin-top:var(--s4);border-top:1px solid var(--line)}
+.chart summary{cursor:pointer;padding:var(--s2) 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;min-height:44px}
+.chart summary::-webkit-details-marker{display:none}
+.chart summary:after{content:"+";color:var(--mu);font-weight:400;font-size:20px;line-height:1}
+.chart[open] summary:after{content:"–"}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;font-weight:500;color:var(--mu)}
+td:first-child,td:nth-child(2){font-weight:600}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--sf)}
+tr.on td{background:var(--tx);color:var(--inv)}
+footer{max-width:720px;margin:auto;padding:0 20px var(--s4);font-size:13px;color:var(--mu)}
+footer p{margin:0 0 8px}
+footer a{color:inherit}
+</style>
+<footer>
+<p>Tênis e P/M/G: <a href="https://static.nike.com.br/web/prd/tabela-de-medidas.html">tabela oficial da Nike Brasil</a>. Feminino numérico e calça masculina: equivalência padrão de mercado (BR 34 = US 0; calça BR = cintura US + 10). Colarinho: conversão exata de polegadas para cm.</p>
+<p>Cada marca tem sua forma. Na dúvida, confira a tabela da marca; no tênis, o comprimento do pé é a referência mais segura.</p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script id="data">/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
