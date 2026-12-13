@@ -1,0 +1,6 @@
+# SDE — estrutura-por-genero
+- Construído: telas Início → Gênero → Peça com roteamento por hash; 7 peças masculinas, 7 femininas, 2 infantis.
+- Cada peça: seletor de etiqueta, resultado, tamanhos, "Descobrir pelas minhas medidas", "Como medir", tabela, fonte.
+- Novos dados com fonte: medidas VS para numeração feminina; banda do sutiã pela medida abaixo do busto (Cotton On).
+- Regra das buscas: entre dois tamanhos, fica o maior.
+- Dívida: textos de "como medir" escritos por nós a partir das orientações das marcas.

@@ -35,16 +35,18 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #app{max-width:720px;margin:auto;padding:var(--s3) 20px var(--s4)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s3)}
-h1{font-size:clamp(28px,5vw,36px);line-height:1.1;font-weight:700;letter-spacing:-.025em;margin:0}
+.brand{font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--tx);text-decoration:none}
+.title{font-size:clamp(30px,6vw,40px);line-height:1.08;font-weight:700;letter-spacing:-.03em;margin:4px 0 0}
+a{color:inherit}
 .theme{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;color:var(--mu)}
 .theme:hover{color:var(--tx)}
 #load{color:var(--mu)}
 </style>
 </head>
 <body>
-<div id="app"><div class="top"><h1>Tamanhos BR ⇄ EUA</h1></div><p id="load">Carregando…</p></div>
+<div id="app"><div class="top"><span class="brand">Tamanhos BR ⇄ EUA</span></div><p id="load">Carregando…</p></div>
 <style>
-.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:var(--s2) 0 var(--s3)}
+.x{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:var(--s2) 0 var(--s3)}
 .tabs button{flex:none;border:0;background:none;padding:12px 12px 14px;font-weight:500;color:var(--mu);box-shadow:inset 0 -2px 0 transparent}
 .tabs button:hover{color:var(--tx)}
 .tabs button[aria-selected=true]{color:var(--tx);box-shadow:inset 0 -2px 0 var(--tx)}
@@ -66,7 +68,7 @@ h1{font-size:clamp(28px,5vw,36px);line-height:1.1;font-weight:700;letter-spacing
 .empty{margin:0;font-size:clamp(20px,4vw,24px);color:var(--mu);min-height:1.6em}
 h2{font-size:15px;font-weight:600;margin:var(--s2) 0 12px}
 .sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:var(--s1)}
-.sizes button{border:1px solid var(--line);background:var(--bg);border-radius:var(--r2);min-height:52px;font-size:18px;font-weight:600;transition:background .12s,border-color .12s}
+.sizes button{border:1px solid var(--line);background:var(--bg);border-radius:var(--r2);min-height:52px;font-size:18px;font-weight:600}
 .sizes button:hover{border-color:var(--mu)}
 .sizes button[aria-pressed=true]{background:var(--tx);border-color:var(--tx);color:var(--inv)}
 .sizes button:disabled{opacity:.3;cursor:not-allowed}
@@ -76,11 +78,36 @@ h2{font-size:15px;font-weight:600;margin:var(--s2) 0 12px}
 .foot label{display:block;font-size:15px;font-weight:500;margin-bottom:10px}
 .in{display:flex;align-items:center;gap:var(--s1);color:var(--mu)}
 .foot input{width:120px;min-height:46px;font-size:18px;padding:8px 14px;border:1px solid var(--line);border-radius:var(--r1);background:var(--bg);color:var(--tx)}
-.chart{margin-top:var(--s4);border-top:1px solid var(--line)}
-.chart summary{cursor:pointer;padding:var(--s2) 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;min-height:44px}
-.chart summary::-webkit-details-marker{display:none}
-.chart summary:after{content:"+";color:var(--mu);font-weight:400;font-size:20px;line-height:1}
-.chart[open] summary:after{content:"–"}
+.lead{font-size:clamp(26px,5vw,34px);font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:var(--s3) 0 var(--s2)}
+.cards{display:grid;gap:12px}
+.card,.item{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);text-decoration:none;color:var(--tx)}
+.card{background:var(--sf);border-radius:var(--r3);padding:22px 20px;min-height:96px;transition:background .12s}
+.card:hover{background:var(--sf2)}
+.card strong{display:block;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.card small,.item small{display:block;font-size:14px;color:var(--mu);margin-top:2px}
+.chev{flex:none;color:var(--mu)}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:500;color:var(--mu);text-decoration:none}
+.back:hover{color:var(--tx)}
+.sub{margin:2px 0 var(--s3);color:var(--mu);font-size:15px}
+.list{margin-top:var(--s3);border-top:1px solid var(--line)}
+.item{padding:16px 2px;min-height:68px;border-bottom:1px solid var(--line)}
+.item strong{font-size:17px;font-weight:600}
+.item:hover .chev{color:var(--tx)}
+.blocks{margin-top:var(--s4);border-top:1px solid var(--line)}
+.blocks details{border-bottom:1px solid var(--line)}
+.blocks summary{cursor:pointer;padding:var(--s2) 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:52px}
+.blocks summary::-webkit-details-marker{display:none}
+.blocks summary:after{content:"+";color:var(--mu);font-weight:400;font-size:22px;line-height:1}
+.blocks details[open] summary:after{content:"–"}
+.blocks details>:not(summary){margin-bottom:var(--s2)}
+.fields{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.fields label{display:grid;gap:6px;font-size:14px;color:var(--mu)}
+.fields input{width:110px;min-height:46px;font-size:18px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r1);background:var(--bg);color:var(--tx)}
+.found{font-size:15px;background:var(--sf);border-radius:var(--r2);padding:12px 14px}
+.found.warn{color:var(--tx);box-shadow:inset 3px 0 0 var(--mu)}
+.how{margin:0;display:grid;gap:12px}
+.how dt{font-weight:600;font-size:15px}.how dd{margin:2px 0 0;color:var(--mu);font-size:15px;max-width:62ch}
+.src{font-size:13px;color:var(--mu);margin:var(--s3) 0 0}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
 th{font-size:13px;font-weight:500;color:var(--mu)}
@@ -88,14 +115,11 @@ td:first-child,td:nth-child(2){font-weight:600}
 tbody tr{cursor:pointer}
 tbody tr:hover{background:var(--sf)}
 tr.on td{background:var(--tx);color:var(--inv)}
-footer{max-width:720px;margin:auto;padding:0 20px var(--s4);font-size:13px;color:var(--mu)}
-footer p{margin:0 0 8px}
-footer a{color:inherit}
+.foot-src{margin-top:var(--s4);font-size:13px;color:var(--mu)}
+.foot-src p{margin:0 0 8px}
+
 </style>
-<footer>
-<p>Fontes: tênis adulto e infantil e P/M/G — <a href="https://static.nike.com.br/web/prd/tabela-de-medidas.html">Nike Brasil</a>; sutiã — <a href="https://cottonon.com/BR/size-guide-women-lingerie.html?lang=pt">Cotton On Brasil</a>; calcinha — <a href="https://customercare.victoriassecret.com/s/article/2052">Victoria's Secret</a>; cueca — Hanes; terno — <a href="https://www.hockerty.com/en-us/blog/suit-size-chart-guide">Hockerty</a>; grifes europeias e camisa — <a href="https://www.wearview.co/conversion-charts/womens-international-size-conversion-chart">Wearview</a>; numeração feminina, calça masculina e infantil — equivalência padrão de mercado (<a href="https://www.essemundoenosso.com.br/tamanho-de-roupas-nos-eua-brasil-tabela-de-conversao/">Esse Mundo É Nosso</a>).</p>
-<p>Cada marca tem sua forma. Na dúvida, confira a tabela da marca e as medidas em cm; no tênis, o comprimento do pé é a referência mais segura.</p>
-</footer>
+
 <script src="react.min.js"></script>
 <script src="react-dom.min.js"></script>
 <script id="data">/*DATA*/</script>
