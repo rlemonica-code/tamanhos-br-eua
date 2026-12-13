@@ -4,8 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conversor de tamanhos BR ⇄ EUA</title>
-<meta name="claude:search" content="Conversor de tamanhos de roupas e tênis entre Brasil e Estados Unidos, masculino e feminino. A pessoa escolhe a categoria, o gênero e o sentido e toca no tamanho; o equivalente aparece em números grandes, com tabela completa e localizador pelo comprimento do pé. Visual minimalista em branco e preto, com tema claro e escuro.">
+<meta name="claude:search" content="Conversor de tamanhos de roupas, tênis, terno, lingerie, cueca e roupa infantil entre Brasil e Estados Unidos, com etiquetas de grifes italianas e francesas. A pessoa escolhe masculino, feminino ou infantil, a categoria, o gênero e o sentido e toca no tamanho; o equivalente aparece em números grandes, com tabela completa e localizador pelo comprimento do pé. Visual minimalista em branco e preto, com tema claro e escuro.">
 <script>try{var t=localStorage.getItem("tam-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tamanhos">
+<meta name="description" content="Conversor de tamanhos de roupas e tênis entre Brasil e EUA: masculino, feminino e infantil, com grifes europeias.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -36,7 +44,7 @@ h1{font-size:clamp(28px,5vw,36px);line-height:1.1;font-weight:700;letter-spacing
 <body>
 <div id="app"><div class="top"><h1>Tamanhos BR ⇄ EUA</h1></div><p id="load">Carregando…</p></div>
 <style>
-.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:var(--s3)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:var(--s2) 0 var(--s3)}
 .tabs button{flex:none;border:0;background:none;padding:12px 12px 14px;font-weight:500;color:var(--mu);box-shadow:inset 0 -2px 0 transparent}
 .tabs button:hover{color:var(--tx)}
 .tabs button[aria-selected=true]{color:var(--tx);box-shadow:inset 0 -2px 0 var(--tx)}
@@ -44,7 +52,8 @@ h1{font-size:clamp(28px,5vw,36px);line-height:1.1;font-weight:700;letter-spacing
 .seg{display:inline-flex;background:var(--sf);border-radius:999px;padding:3px}
 .seg button{border:0;background:none;border-radius:999px;padding:8px 16px;min-height:38px;font-size:15px;font-weight:500;color:var(--mu)}
 .seg button[aria-pressed=true]{background:var(--tx);color:var(--inv)}
-.fixed{font-size:15px;color:var(--mu);padding:0 8px}
+.lb{font-size:14px;color:var(--mu);margin-right:4px}
+.ctl .seg{flex-wrap:wrap}
 .res{position:sticky;top:0;z-index:2;background:var(--bg);padding:var(--s3) 0;margin-bottom:var(--s2);border-bottom:1px solid var(--line)}
 .pair{display:flex;align-items:flex-end;gap:var(--s3)}
 .pair small{display:block;font-size:14px;font-weight:500;color:var(--mu)}
@@ -52,6 +61,7 @@ h1{font-size:clamp(28px,5vw,36px);line-height:1.1;font-weight:700;letter-spacing
 .pair .to strong{color:var(--ac)}
 .arr{font-size:clamp(24px,5vw,36px);color:var(--mu);padding-bottom:.4em}
 .res dl{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin:var(--s2) 0 0}
+.res dl div{min-width:0}
 .res dt{font-size:13px;color:var(--mu)}.res dd{margin:0;font-weight:600}
 .empty{margin:0;font-size:clamp(20px,4vw,24px);color:var(--mu);min-height:1.6em}
 h2{font-size:15px;font-weight:600;margin:var(--s2) 0 12px}
@@ -59,6 +69,8 @@ h2{font-size:15px;font-weight:600;margin:var(--s2) 0 12px}
 .sizes button{border:1px solid var(--line);background:var(--bg);border-radius:var(--r2);min-height:52px;font-size:18px;font-weight:600;transition:background .12s,border-color .12s}
 .sizes button:hover{border-color:var(--mu)}
 .sizes button[aria-pressed=true]{background:var(--tx);border-color:var(--tx);color:var(--inv)}
+.sizes button:disabled{opacity:.3;cursor:not-allowed}
+.sizes+h2{margin-top:var(--s3)}
 .hint{font-size:14px;color:var(--mu);margin:12px 0 0;max-width:60ch}
 .foot{margin-top:var(--s3);padding:var(--s2);background:var(--sf);border-radius:var(--r2)}
 .foot label{display:block;font-size:15px;font-weight:500;margin-bottom:10px}
@@ -81,12 +93,13 @@ footer p{margin:0 0 8px}
 footer a{color:inherit}
 </style>
 <footer>
-<p>Tênis e P/M/G: <a href="https://static.nike.com.br/web/prd/tabela-de-medidas.html">tabela oficial da Nike Brasil</a>. Feminino numérico e calça masculina: equivalência padrão de mercado (BR 34 = US 0; calça BR = cintura US + 10). Colarinho: conversão exata de polegadas para cm.</p>
-<p>Cada marca tem sua forma. Na dúvida, confira a tabela da marca; no tênis, o comprimento do pé é a referência mais segura.</p>
+<p>Fontes: tênis adulto e infantil e P/M/G — <a href="https://static.nike.com.br/web/prd/tabela-de-medidas.html">Nike Brasil</a>; sutiã — <a href="https://cottonon.com/BR/size-guide-women-lingerie.html?lang=pt">Cotton On Brasil</a>; calcinha — <a href="https://customercare.victoriassecret.com/s/article/2052">Victoria's Secret</a>; cueca — Hanes; terno — <a href="https://www.hockerty.com/en-us/blog/suit-size-chart-guide">Hockerty</a>; grifes europeias e camisa — <a href="https://www.wearview.co/conversion-charts/womens-international-size-conversion-chart">Wearview</a>; numeração feminina, calça masculina e infantil — equivalência padrão de mercado (<a href="https://www.essemundoenosso.com.br/tamanho-de-roupas-nos-eua-brasil-tabela-de-conversao/">Esse Mundo É Nosso</a>).</p>
+<p>Cada marca tem sua forma. Na dúvida, confira a tabela da marca e as medidas em cm; no tênis, o comprimento do pé é a referência mais segura.</p>
 </footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="react.min.js"></script>
+<script src="react-dom.min.js"></script>
 <script id="data">/*DATA*/</script>
 <script>/*APP*/</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>
