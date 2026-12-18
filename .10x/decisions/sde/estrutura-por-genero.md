@@ -7,3 +7,4 @@
 
 ## 2026-12-18 — visual vidro e gradiente
 - Aprovado pelo usuário: estilo "vidro e gradiente", sem marca. Fonte Sora, fundo com manchas animadas (turquesa, índigo, coral), cartões de vidro fosco, ícones por peça.
+- 2026-12-18: usuário achou o neon feio e o app falhando. Removido light-dark() (não funciona em iOS < 17.5), manchas animadas com blur e brilhos; fundo estático claro/azul-noite; resultado não fica mais grudado no topo.
