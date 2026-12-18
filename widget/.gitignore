@@ -6,3 +6,5 @@ review.json
 look.json
 *.log
 .check*
+kept/
+.rounds.json
